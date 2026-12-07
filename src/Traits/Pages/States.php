@@ -15,8 +15,6 @@ namespace SugarCommerce\Pages\Traits\Pages;
 use WP_Post;
 
 /**
- * Trait States
- *
  * The label each page wears in the Pages list ("Checkout Page"), kept for pages registered on a later request.
  *
  * Core's display_post_states filter, hooked once. The labels are
