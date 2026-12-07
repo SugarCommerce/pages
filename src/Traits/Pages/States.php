@@ -34,6 +34,7 @@ trait States {
 	 * @param WP_Post  $post   The page being listed.
 	 *
 	 * @return string[]
+	 * @since 1.0.0
 	 */
 	public function post_states( $states, $post ): array {
 		$states = (array) $states;
@@ -60,6 +61,7 @@ trait States {
 	 * The option the labels of added pages are kept in.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public function labels_option(): string {
 		return ( '' === $this->prefix ? '' : $this->prefix . '_' ) . 'page_labels';
@@ -69,6 +71,7 @@ trait States {
 	 * Attach the post-state filter, once.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	private function hook(): void {
 		if ( ! $this->hooked ) {
@@ -92,6 +95,7 @@ trait States {
 	 * @param string $key The page's key.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	private function remember( string $key ): void {
 		if ( null !== $this->read ) {
@@ -110,6 +114,7 @@ trait States {
 	 * The labels kept from earlier requests, by key.
 	 *
 	 * @return array<string, string>
+	 * @since 1.0.0
 	 */
 	private function remembered(): array {
 		$labels = get_option( $this->labels_option(), [] );
@@ -123,6 +128,7 @@ trait States {
 	 * @param array<string, string> $labels By key.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	private function save_labels( array $labels ): void {
 		if ( [] === $labels ) {
@@ -140,6 +146,7 @@ trait States {
 	 * @param array<string, mixed> $config The page's configuration.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	private static function label( array $config ): string {
 		return '' !== (string) $config['label'] ? (string) $config['label'] : (string) $config['title'];

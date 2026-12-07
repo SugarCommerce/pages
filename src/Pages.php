@@ -38,6 +38,8 @@ use WP_Post;
  *
  *     $pages->url( 'checkout' );
  *     Pages::get( 'myshop' )->id( 'receipt' );
+ *
+ * @since 1.0.0
  */
 final class Pages {
 
@@ -97,6 +99,7 @@ final class Pages {
 	 * @param array<string, mixed>                $options `create` (default true): make missing pages now. `get`, `set`, `delete`: store the ids somewhere else.
 	 *
 	 * @return Pages
+	 * @since 1.0.0
 	 */
 	public static function register( string $prefix, array $pages, array $options = [] ): self {
 		$set = self::get( $prefix );
@@ -116,6 +119,7 @@ final class Pages {
 	 * @param string $prefix The plugin's prefix.
 	 *
 	 * @return Pages
+	 * @since 1.0.0
 	 */
 	public static function get( string $prefix ): self {
 		$prefix = trim( $prefix, '_' );
@@ -131,6 +135,7 @@ final class Pages {
 	 * Forget every set. For tests.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public static function reset(): void {
 		self::$sets = [];
@@ -140,6 +145,7 @@ final class Pages {
 	 * A set of pages. Pages::get() keeps one per prefix; use that.
 	 *
 	 * @param string $prefix The plugin's prefix.
+	 * @since 1.0.0
 	 */
 	public function __construct( private string $prefix ) {
 		$this->prefix = trim( $prefix, '_' );
@@ -162,6 +168,7 @@ final class Pages {
 	 * @param callable|null $delete Forget it: fn( string $key ): bool.
 	 *
 	 * @return Pages
+	 * @since 1.0.0
 	 */
 	public function store( ?callable $get, ?callable $set = null, ?callable $delete = null ): self {
 		$this->read   = $get ?? $this->read;
@@ -179,6 +186,7 @@ final class Pages {
 	 * @param bool                 $create Whether to make it now if it is missing.
 	 *
 	 * @return int|null The page's id, or null if it is missing (or could not be made).
+	 * @since 1.0.0
 	 */
 	public function add( string $key, array $config, bool $create = true ): ?int {
 		if ( '' === $key ) {
@@ -216,6 +224,7 @@ final class Pages {
 	 * registered with `create` off.
 	 *
 	 * @return array<string, int> The ids that exist afterwards, by key.
+	 * @since 1.0.0
 	 */
 	public function create(): array {
 		foreach ( $this->missing() as $key ) {
@@ -229,6 +238,7 @@ final class Pages {
 	 * The keys whose page is missing: never made, deleted, or in the trash.
 	 *
 	 * @return string[]
+	 * @since 1.0.0
 	 */
 	public function missing(): array {
 		return array_values( array_filter( array_keys( $this->pages ), fn( string $key ): bool => null === $this->id( $key ) ) );
@@ -244,6 +254,7 @@ final class Pages {
 	 * @param string $key The page's key.
 	 *
 	 * @return int|null
+	 * @since 1.0.0
 	 */
 	public function id( string $key ): ?int {
 		$stored = null === $this->read ? get_option( $this->option( $key ) ) : call_user_func( $this->read, $key );
@@ -275,6 +286,7 @@ final class Pages {
 	 * @param string $key The page's key.
 	 *
 	 * @return string|null Null when the page is missing or has no permalink.
+	 * @since 1.0.0
 	 */
 	public function url( string $key ): ?string {
 		$id = $this->id( $key );
@@ -299,6 +311,7 @@ final class Pages {
 	 * @param int|WP_Post|null $post A post, or null for the queried one.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public function is( string $key, int|WP_Post|null $post = null ): bool {
 		$id = $this->id( $key );
@@ -320,6 +333,7 @@ final class Pages {
 	 * @param int|WP_Post $post The post.
 	 *
 	 * @return string|null The key, or null.
+	 * @since 1.0.0
 	 */
 	public function key( int|WP_Post $post ): ?string {
 		$id = $post instanceof WP_Post ? $post->ID : $post;
@@ -337,6 +351,7 @@ final class Pages {
 	 * Every page that is there, by key.
 	 *
 	 * @return array<string, int>
+	 * @since 1.0.0
 	 */
 	public function ids(): array {
 		$ids = [];
@@ -363,6 +378,7 @@ final class Pages {
 	 * @param bool   $delete Whether to move the page to the trash as well.
 	 *
 	 * @return bool Whether a stored id was forgotten.
+	 * @since 1.0.0
 	 */
 	public function remove( string $key, bool $delete = false ): bool {
 		$id = $this->id( $key );
@@ -387,6 +403,7 @@ final class Pages {
 	 * Every page's configuration, by key.
 	 *
 	 * @return array<string, array<string, mixed>>
+	 * @since 1.0.0
 	 */
 	public function all(): array {
 		return $this->pages;
@@ -396,6 +413,7 @@ final class Pages {
 	 * The prefix.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public function prefix(): string {
 		return $this->prefix;
@@ -407,6 +425,7 @@ final class Pages {
 	 * @param string $key The page's key.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public function option( string $key ): string {
 		return ( '' === $this->prefix ? '' : $this->prefix . '_' ) . $key . '_page';
@@ -418,6 +437,7 @@ final class Pages {
 	 * @param string $key Its key.
 	 *
 	 * @return int|null
+	 * @since 1.0.0
 	 */
 	private function make( string $key ): ?int {
 		$config = $this->pages[ $key ];
