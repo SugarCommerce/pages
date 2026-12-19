@@ -1,6 +1,6 @@
 {
   "name": "sugarcommerce/pages",
-  "description": "Create the pages a plugin needs, remember them by name, and label them in the admin list so nobody deletes one by accident.",
+  "description": "Create and keep track of the pages a WordPress plugin needs.",
   "type": "library",
   "license": "GPL-2.0-or-later",
   "homepage": "https://github.com/sugarcommerce/pages",
