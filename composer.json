@@ -3,7 +3,7 @@
   "description": "Create and keep track of the pages a WordPress plugin needs.",
   "type": "library",
   "license": "GPL-2.0-or-later",
-  "homepage": "https://github.com/sugarcommerce/pages",
+  "homepage": "https://github.com/SugarCommerce/pages",
   "authors": [
     {
       "name": "David Sherlock",
@@ -29,8 +29,8 @@
   "minimum-stability": "dev",
   "prefer-stable": true,
   "support": {
-    "issues": "https://github.com/sugarcommerce/pages/issues",
-    "source": "https://github.com/sugarcommerce/pages"
+    "issues": "https://github.com/SugarCommerce/pages/issues",
+    "source": "https://github.com/SugarCommerce/pages"
   },
   "keywords": [
     "wordpress",
